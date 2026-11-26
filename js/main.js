@@ -472,17 +472,36 @@ if (stageClips.length && "IntersectionObserver" in window && !prefersReducedMoti
     };
     const teardownPixelGrid = setupPixelGrid();
 
-    // Now-playing record: play / pause toggle
-    const npButtons = [...document.querySelectorAll('.now-playing__toggle')];
-    const npToggle = (e) => {
-      const btn = e.currentTarget;
-      const card = btn.closest('.now-playing');
-      const paused = card.classList.toggle('is-paused');
-      btn.textContent = paused ? 'Play' : 'Pause';
-      btn.setAttribute('aria-pressed', String(!paused));
+    // Now-playing record: Play/Pause plays the song preview and spins the record
+    const setupNowPlaying = () => {
+      const card = document.querySelector('.now-playing');
+      const audio = card && card.querySelector('.now-playing__audio');
+      if (!card || !audio) return () => {};
+      const btn = card.querySelector('.now-playing__toggle');
+      const setPaused = (paused) => {
+        card.classList.toggle('is-paused', paused);
+        btn.textContent = paused ? 'Play' : 'Pause';
+        btn.setAttribute('aria-pressed', String(!paused));
+      };
+      const onClick = () => {
+        if (audio.paused) audio.play().catch(() => setPaused(true));
+        else audio.pause();
+      };
+      const onPlay = () => setPaused(false);
+      const onStop = () => setPaused(true);
+      btn.addEventListener('click', onClick);
+      audio.addEventListener('play', onPlay);
+      audio.addEventListener('pause', onStop);
+      audio.addEventListener('ended', onStop);
+      return () => {
+        audio.pause();
+        btn.removeEventListener('click', onClick);
+        audio.removeEventListener('play', onPlay);
+        audio.removeEventListener('pause', onStop);
+        audio.removeEventListener('ended', onStop);
+      };
     };
-    npButtons.forEach((b) => b.addEventListener('click', npToggle));
-    const teardownNowPlaying = () => npButtons.forEach((b) => b.removeEventListener('click', npToggle));
+    const teardownNowPlaying = setupNowPlaying();
 
     const teardownFun = setupFun();
 
