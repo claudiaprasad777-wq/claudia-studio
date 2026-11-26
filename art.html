@@ -16,7 +16,7 @@
 
 <header class="site-header">
   <a href="index.html" class="logo" aria-label="The Claudia Studio — home">
-    <img class="logo-mark" src="assets/images/logo.svg" alt="The Claudia Studio" />
+    <img class="logo-mark" src="assets/images/logo.svg?v=13" alt="The Claudia Studio" />
   </a>
 
   <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
@@ -46,28 +46,48 @@
     </header>
 
     <!-- Each room is a horizontally scrolling wall. To add a piece, copy one
-         <figure class="exhibit-piece"> and swap the placeholder for an <img>. -->
+         <figure class="exhibit-piece"> and change the image, title and date. -->
     <section class="exhibit-room" id="room-1" aria-labelledby="room1Title">
       <div class="exhibit-room__sign">
         <span>Room I</span>
         <h2 id="room1Title">Paintings</h2>
       </div>
       <div class="exhibit-wall" tabindex="0" aria-label="Paintings — scroll sideways">
-        <figure class="exhibit-piece" data-title="[Untitled I]" data-meta="[Acrylic on canvas · 2025]">
-          <button class="exhibit-frame" style="aspect-ratio:3/4"><span class="img-placeholder"><span>artwork</span></span></button>
-          <figcaption class="exhibit-placard"><strong>[Untitled I]</strong><span>[Acrylic on canvas · 2025]</span><span>[30 × 40 cm]</span></figcaption>
+        <figure class="exhibit-piece" data-title="Kingfisher" data-meta="April 2021">
+          <button class="exhibit-frame" style="aspect-ratio:689/1000"><img src="assets/images/art/kingfisher.jpg" alt="Kingfisher" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>Kingfisher</strong><span>April 2021</span></figcaption>
         </figure>
-        <figure class="exhibit-piece" data-title="[Untitled II]" data-meta="[Watercolour · 2024]">
-          <button class="exhibit-frame" style="aspect-ratio:4/3"><span class="img-placeholder"><span>artwork</span></span></button>
-          <figcaption class="exhibit-placard"><strong>[Untitled II]</strong><span>[Watercolour · 2024]</span><span>[A4]</span></figcaption>
+        <figure class="exhibit-piece" data-title="Rainy Day" data-meta="July 2022">
+          <button class="exhibit-frame" style="aspect-ratio:800/990"><img src="assets/images/art/rainy-day.jpg" alt="Rainy Day" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>Rainy Day</strong><span>July 2022</span></figcaption>
         </figure>
-        <figure class="exhibit-piece" data-title="[Untitled III]" data-meta="[Oil pastel · 2024]">
-          <button class="exhibit-frame" style="aspect-ratio:1/1"><span class="img-placeholder"><span>artwork</span></span></button>
-          <figcaption class="exhibit-placard"><strong>[Untitled III]</strong><span>[Oil pastel · 2024]</span><span>[20 × 20 cm]</span></figcaption>
+        <figure class="exhibit-piece" data-title="Untitled" data-meta="July 2022">
+          <button class="exhibit-frame" style="aspect-ratio:778/1000"><img src="assets/images/art/sea-and-sky.jpg" alt="Untitled" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>Untitled</strong><span>July 2022</span></figcaption>
         </figure>
-        <figure class="exhibit-piece" data-title="[Untitled IV]" data-meta="[Gouache · 2023]">
-          <button class="exhibit-frame" style="aspect-ratio:3/4"><span class="img-placeholder"><span>artwork</span></span></button>
-          <figcaption class="exhibit-placard"><strong>[Untitled IV]</strong><span>[Gouache · 2023]</span><span>[A3]</span></figcaption>
+        <figure class="exhibit-piece" data-title="Come to Me" data-meta="October 2023">
+          <button class="exhibit-frame" style="aspect-ratio:743/1000"><img src="assets/images/art/come-to-me.jpg" alt="Come to Me" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>Come to Me</strong><span>October 2023</span></figcaption>
+        </figure>
+        <figure class="exhibit-piece" data-title="Just Do It!" data-meta="March 2024">
+          <button class="exhibit-frame" style="aspect-ratio:820/880"><img src="assets/images/art/just-do-it.jpg" alt="Just Do It!" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>Just Do It!</strong><span>March 2024</span></figcaption>
+        </figure>
+        <figure class="exhibit-piece" data-title="Flowered Heart Spring" data-meta="July 2024">
+          <button class="exhibit-frame" style="aspect-ratio:550/660"><img src="assets/images/art/flowered-heart.jpg" alt="Flowered Heart Spring" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>Flowered Heart Spring</strong><span>July 2024</span></figcaption>
+        </figure>
+        <figure class="exhibit-piece" data-title="Another Day, Another Art" data-meta="August 2024">
+          <button class="exhibit-frame" style="aspect-ratio:694/1000"><img src="assets/images/art/another-day.jpg" alt="Another Day, Another Art" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>Another Day, Another Art</strong><span>August 2024</span></figcaption>
+        </figure>
+        <figure class="exhibit-piece" data-title="My First Requested Art" data-meta="December 2024">
+          <button class="exhibit-frame" style="aspect-ratio:828/870"><img src="assets/images/art/first-request.jpg" alt="My First Requested Art" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>My First Requested Art</strong><span>December 2024</span></figcaption>
+        </figure>
+        <figure class="exhibit-piece" data-title="Friendship on Horizon" data-meta="December 2024">
+          <button class="exhibit-frame" style="aspect-ratio:595/540"><img src="assets/images/art/friendship-on-horizon.jpg" alt="Friendship on Horizon" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>Friendship on Horizon</strong><span>December 2024</span></figcaption>
         </figure>
       </div>
     </section>
@@ -78,17 +98,17 @@
         <h2 id="room2Title">Sketchbook</h2>
       </div>
       <div class="exhibit-wall" tabindex="0" aria-label="Sketchbook — scroll sideways">
-        <figure class="exhibit-piece" data-title="[Sketch I]" data-meta="[Pencil · 2025]">
-          <button class="exhibit-frame exhibit-frame--light" style="aspect-ratio:4/3"><span class="img-placeholder"><span>sketch</span></span></button>
-          <figcaption class="exhibit-placard"><strong>[Sketch I]</strong><span>[Pencil · 2025]</span></figcaption>
+        <figure class="exhibit-piece" data-title="Woods" data-meta="June 2022">
+          <button class="exhibit-frame exhibit-frame--light" style="aspect-ratio:235/420"><img src="assets/images/art/woods.jpg" alt="Woods" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>Woods</strong><span>June 2022</span></figcaption>
         </figure>
-        <figure class="exhibit-piece" data-title="[Sketch II]" data-meta="[Ink · 2025]">
-          <button class="exhibit-frame exhibit-frame--light" style="aspect-ratio:3/4"><span class="img-placeholder"><span>sketch</span></span></button>
-          <figcaption class="exhibit-placard"><strong>[Sketch II]</strong><span>[Ink · 2025]</span></figcaption>
+        <figure class="exhibit-piece" data-title="First Try with Soft Pastels" data-meta="February 2023">
+          <button class="exhibit-frame exhibit-frame--light" style="aspect-ratio:510/650"><img src="assets/images/art/soft-pastels.jpg" alt="First Try with Soft Pastels" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>First Try with Soft Pastels</strong><span>February 2023</span></figcaption>
         </figure>
-        <figure class="exhibit-piece" data-title="[Sketch III]" data-meta="[Charcoal · 2024]">
-          <button class="exhibit-frame exhibit-frame--light" style="aspect-ratio:1/1"><span class="img-placeholder"><span>sketch</span></span></button>
-          <figcaption class="exhibit-placard"><strong>[Sketch III]</strong><span>[Charcoal · 2024]</span></figcaption>
+        <figure class="exhibit-piece" data-title="Moon &amp; Venus Together" data-meta="March 2023">
+          <button class="exhibit-frame exhibit-frame--light" style="aspect-ratio:320/700"><img src="assets/images/art/moon-and-venus.jpg" alt="Moon &amp; Venus Together" loading="lazy" /></button>
+          <figcaption class="exhibit-placard"><strong>Moon &amp; Venus Together</strong><span>March 2023</span></figcaption>
         </figure>
       </div>
     </section>
@@ -115,7 +135,7 @@
 
 <footer class="site-footer" id="contact">
   <a href="index.html" class="logo logo--footer" aria-label="The Claudia Studio — home">
-    <img class="logo-mark" src="assets/images/logo.svg" alt="The Claudia Studio" />
+    <img class="logo-mark" src="assets/images/logo.svg?v=13" alt="The Claudia Studio" />
   </a>
 </footer>
 

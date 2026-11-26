@@ -35,7 +35,7 @@ function toPage(html, titleFallback) {
   return {
     title: title.replace(/&amp;/g, '&'),
     html: body
-      .replace(/<script[^>]*src=["']js\/main\.js["'][^>]*><\/script>/gi, '')
+      .replace(/<script[^>]*src=["']js\/main\.js(?:\?[^"']*)?["'][^>]*><\/script>/gi, '')
       .replaceAll('src="assets/', 'src="/assets/')
       .replaceAll("src='assets/", "src='/assets/")
       .replaceAll('poster="assets/', 'poster="/assets/')

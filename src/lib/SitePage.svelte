@@ -202,7 +202,7 @@
           '.section-heading', '.case-step', '.case-cover', '.print-card', '.print-process__steps li',
           '.swag-item', '.config-photo', '.stage-clip', '.takeaway', '.config-section__title',
           '.logo-tile', '.logo-detail__tiles', '.logo-detail__wide', '.logo-detail__system',
-          '.bio-block__title', '.now-note', '.now-playing', '.timeline__item', '.bio-card', '.off-polaroid',
+          '.bio-block__title', '.now-note', '.timeline__item', '.bio-card', '.off-polaroid',
           '.work-group-title', '.work-more__tile', '.exhibit-room__sign', '.config-teaser__card',
           '.projects.work-archive .project-card', '.case-insight', '.case-hmw', '.case-film', '.case-results li', '.case-ticket', '.case-window', '.case-next'
         ].join(','));
@@ -303,7 +303,7 @@
       const hero = document.querySelector('.hero');
       if (!hero || reducedMotion.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {};
       const CELL = 40; // matches .grid-bg background-size
-      const colors = ['#1e1e1e', '#555555', '#8a8a8a', '#bdbdbd', '#e2e2e2', '#ffffff'];
+      const colors = ['#ff4f8b', '#ffb703', '#3a86ff', '#2ec4b6', '#8338ec', '#fb5607', '#8ac926'];
       const glyphs = 'CLAUDIA*+#=~:.';
       const canvas = document.createElement('canvas');
       canvas.className = 'pixel-grid';
@@ -312,7 +312,8 @@
       const ctx = canvas.getContext('2d');
       const cells = new Map(); // "col,row" -> { life, color, glyph }
       // keep the middle content (title, intro, button) completely still and clear
-      const calmZones = [...hero.querySelectorAll('.hero-heading, .hero-copy')];
+      // (the trail runs across the whole homepage; section titles stay clear too)
+      const calmZones = [...document.querySelectorAll('.hero-heading, .hero-copy, .section-heading')];
       let calmRects = [];
       const updateCalm = () => {
         calmRects = calmZones.map((el) => {
@@ -351,6 +352,7 @@
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        updateCalm();
 
         // darker grid lines in a soft circle around the cursor
         if (pointer) {
@@ -380,12 +382,12 @@
           const [col, row] = key.split(',').map(Number);
           const x = col * CELL;
           const y = row * CELL;
+          if (inCalm(x, y, CELL, CELL)) return;
           // ease in over a quarter second, then fade out slowly
           const fadeIn = Math.min(1, cell.age / 0.25);
           const strength = fadeIn * fadeIn * (3 - 2 * fadeIn) * Math.min(1, cell.life * 1.4);
-          const dark = /^#(1e|55)/.test(cell.color);
           const pad = 5 + (1 - strength) * 5;
-          ctx.globalAlpha = strength * (dark ? 0.18 : 0.55);
+          ctx.globalAlpha = strength * 0.42;
           ctx.fillStyle = cell.color;
           ctx.fillRect(x + pad, y + pad, CELL - pad * 2, CELL - pad * 2);
           if (cell.color === '#ffffff') {
@@ -424,29 +426,33 @@
         pointer = null;
       };
 
-      hero.addEventListener('pointermove', move);
-      hero.addEventListener('pointerleave', leave);
+      document.addEventListener('pointermove', move);
+      document.documentElement.addEventListener('pointerleave', leave);
+      window.addEventListener('scroll', wake, { passive: true });
       window.addEventListener('resize', resize);
       return () => {
         cancelAnimationFrame(raf);
-        hero.removeEventListener('pointermove', move);
-        hero.removeEventListener('pointerleave', leave);
+        document.removeEventListener('pointermove', move);
+        document.documentElement.removeEventListener('pointerleave', leave);
+        window.removeEventListener('scroll', wake);
         window.removeEventListener('resize', resize);
         canvas.remove();
       };
     };
     const teardownPixelGrid = setupPixelGrid();
 
-    // Now-playing record: Play/Pause plays the song preview and spins the record
+    // Hero vinyl doubles as a music player: click the record to play the song preview
     const setupNowPlaying = () => {
-      const card = document.querySelector('.now-playing');
-      const audio = card && card.querySelector('.now-playing__audio');
+      const card = document.querySelector('.hero-vinyl');
+      const audio = card && card.querySelector('.hero-vinyl__audio');
       if (!card || !audio) return () => {};
-      const btn = card.querySelector('.now-playing__toggle');
+      const btns = [...card.querySelectorAll('[data-np-toggle]')];
       const setPaused = (paused) => {
         card.classList.toggle('is-paused', paused);
-        btn.textContent = paused ? 'Play' : 'Pause';
-        btn.setAttribute('aria-pressed', String(!paused));
+        btns.forEach((b) => {
+          b.setAttribute('aria-pressed', String(!paused));
+          b.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' Rewind by Cornpop, Elias');
+        });
       };
       const onClick = () => {
         if (audio.paused) audio.play().catch(() => setPaused(true));
@@ -454,13 +460,13 @@
       };
       const onPlay = () => setPaused(false);
       const onStop = () => setPaused(true);
-      btn.addEventListener('click', onClick);
+      btns.forEach((b) => b.addEventListener('click', onClick));
       audio.addEventListener('play', onPlay);
       audio.addEventListener('pause', onStop);
       audio.addEventListener('ended', onStop);
       return () => {
         audio.pause();
-        btn.removeEventListener('click', onClick);
+        btns.forEach((b) => b.removeEventListener('click', onClick));
         audio.removeEventListener('play', onPlay);
         audio.removeEventListener('pause', onStop);
         audio.removeEventListener('ended', onStop);
