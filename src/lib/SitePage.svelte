@@ -202,7 +202,7 @@
           '.section-heading', '.case-step', '.case-cover', '.print-card', '.print-process__steps li',
           '.swag-item', '.config-photo', '.stage-clip', '.takeaway', '.config-section__title',
           '.logo-tile', '.logo-detail__tiles', '.logo-detail__wide', '.logo-detail__system',
-          '.bio-block__title', '.now-note', '.timeline__item', '.bio-card', '.off-polaroid',
+          '.bio-block__title', '.now-note', '.now-playing', '.timeline__item', '.bio-card', '.off-polaroid',
           '.work-group-title', '.work-more__tile', '.exhibit-room__sign', '.config-teaser__card',
           '.projects.work-archive .project-card', '.case-insight', '.case-hmw', '.case-film', '.case-results li', '.case-ticket', '.case-window', '.case-next'
         ].join(','));
@@ -437,10 +437,23 @@
     };
     const teardownPixelGrid = setupPixelGrid();
 
+    // Now-playing record: play / pause toggle
+    const npButtons = [...document.querySelectorAll('.now-playing__toggle')];
+    const npToggle = (e) => {
+      const btn = e.currentTarget;
+      const card = btn.closest('.now-playing');
+      const paused = card.classList.toggle('is-paused');
+      btn.textContent = paused ? 'Play' : 'Pause';
+      btn.setAttribute('aria-pressed', String(!paused));
+    };
+    npButtons.forEach((b) => b.addEventListener('click', npToggle));
+    const teardownNowPlaying = () => npButtons.forEach((b) => b.removeEventListener('click', npToggle));
+
     const teardownFun = setupFun();
 
     return () => {
       teardownFun();
+      teardownNowPlaying();
       teardownPixelGrid();
       teardownProgress();
       navToggle?.removeEventListener('click', toggleNav);
